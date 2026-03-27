@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+influxdb:
+  url: "http://localhost:8086"
+  token: "my-influx-token"
+  org: "block-watch"
+  bucket: "rpc-quality"
+
+aggregator:
+  # How long to wait after the first provider reports a block before computing relative latency
+  block_window_ms: 5000
+
+providers:
+  - name: "provider-1"
+    url: "wss://base-sepolia.drpc.org"
+    chain_id: 84532
+  - name: "provider-2"
+    url: "wss://base-sepolia-rpc.publicnode.com"
+    chain_id: 84532
